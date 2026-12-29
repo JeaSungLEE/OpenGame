@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { inspect, MAX_FILE, safePath } from './policy.mjs'
 import { catalog } from './catalog.mjs'
+import { readRegular } from './read.mjs'
 
 function inventory() {
   if (existsSync('.git')) {
@@ -17,20 +18,21 @@ function inventory() {
 const paths = inventory()
 let failures = 0
 for (const path of paths) {
-  if (!existsSync(path)) continue // A tracked file may have been removed locally.
-  const stat = lstatSync(path)
   const fail = reason => {
     console.error('%s — %s', safePath(path) ? path : 'Unapproved path', reason)
     failures++
   }
-  if (!stat.isFile() || stat.size > MAX_FILE || (stat.mode & 0o111)) {
-    fail('Only small, non-executable regular files can be committed.')
+  let data
+  try {
+    data = readRegular(path, MAX_FILE)
+  } catch (error) {
+    if (error.code !== 'ENOENT') fail('Only small, non-executable regular files can be committed.')
     continue
   }
-  const issues = inspect(path, readFileSync(path))
+  const issues = inspect(path, data)
   for (const issue of issues) fail(issue)
-  if (!issues.length && path.endsWith('.js')) {
-    try { execFileSync(process.execPath, ['--check', path], { stdio: 'pipe' }) }
+  if (!issues.length && /\.m?js$/.test(path)) {
+    try { execFileSync(process.execPath, ['--input-type=module', '--check'], { input: data, stdio: 'pipe' }) }
     catch { fail('JavaScript syntax error') }
   }
 }

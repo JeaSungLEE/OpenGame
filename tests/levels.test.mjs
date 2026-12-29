@@ -16,8 +16,8 @@ test('every stage round-trips and has a stable unique id', () => {
 
 test('the stage format has no script fields or escaped and duplicate keys', () => {
   const stage = serializeLevel(model())
-  assert.throws(() => parseLevel(stage.replace('{', '{"name":"Other",')), /format/)
-  assert.throws(() => parseLevel(stage.replace('{', '{"__proto__":{},')), /format/)
+  assert.throws(() => parseLevel('{"name":"Other",' + stage.slice(1)), /format/)
+  assert.throws(() => parseLevel('{"__proto__":{},' + stage.slice(1)), /format/)
   assert.throws(() => parseLevel(stage.replace('작은 섬', 'X\\u0062')), /format/)
   assert.throws(() => parseLevel(' '.repeat(MAX_BYTES) + stage), /format/)
   for (const value of [null, [], false, 3, { ...model(), onStart: 'demo' }]) {

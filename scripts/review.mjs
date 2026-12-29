@@ -1,6 +1,6 @@
 // Run only from a trusted checkout. A proposal is data from GitHub's API, never a
 // checkout, archive, dependency, command, URL, import, or workflow from the PR.
-import { appendFileSync, readFileSync } from 'node:fs'
+import { appendFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { inspect, inspectProposal, isPolicy, MAX_CHANGE, MAX_FILE, MAX_FILES, safePath } from './policy.mjs'
 
@@ -72,9 +72,9 @@ export async function review(pr, get) {
 }
 
 async function main() {
-  const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'))
-  const repo = process.env.GITHUB_REPOSITORY
-  if (!/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(repo) || !Number.isSafeInteger(event.number) ||
+  const { GITHUB_REPOSITORY: repo, PR_NUMBER, HEAD_SHA, BASE_SHA } = process.env
+  if (!/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(repo) || !/^[1-9][0-9]{0,9}$/.test(PR_NUMBER) ||
+      !SHA.test(HEAD_SHA) || !SHA.test(BASE_SHA) ||
       !process.env.GH_TOKEN || process.env.GITHUB_EVENT_NAME !== 'pull_request_target') {
     throw new Error('Invalid workflow context')
   }
@@ -86,8 +86,8 @@ async function main() {
     if (!response.ok) throw new Error('GitHub API unavailable')
     return response.json()
   }
-  const pr = await get('/pulls/' + event.number)
-  if (pr.head.sha !== event.pull_request.head.sha || pr.base.sha !== event.pull_request.base.sha) {
+  const pr = await get('/pulls/' + PR_NUMBER)
+  if (pr.head.sha !== HEAD_SHA || pr.base.sha !== BASE_SHA) {
     throw new Error('The PR changed')
   }
   const { issues, notes } = await review(pr, get)
