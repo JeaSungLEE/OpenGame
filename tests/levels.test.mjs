@@ -1,0 +1,65 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { catalog } from '../scripts/catalog.mjs'
+import { COLS, ROWS, MAX_BYTES, parseLevel, serializeLevel, validateLevel, putTile, cells, emptyLevel } from '../site/game/level.js'
+
+const model = () => ({ ...emptyLevel(), name: '작은 섬' })
+test('every stage round-trips and has a stable unique id', () => {
+  const levels = JSON.parse(catalog())
+  assert.ok(levels.length >= 8)
+  assert.equal(new Set(levels.map(entry => entry.id)).size, levels.length)
+  for (const entry of levels) {
+    assert.equal(validateLevel(entry.level), null)
+    assert.deepEqual(parseLevel(serializeLevel(entry.level)), entry.level)
+  }
+})
+
+test('the stage format has no script fields or escaped and duplicate keys', () => {
+  const stage = serializeLevel(model())
+  assert.throws(() => parseLevel(stage.replace('{', '{"name":"Other",')), /format/)
+  assert.throws(() => parseLevel(stage.replace('{', '{"__proto__":{},')), /format/)
+  assert.throws(() => parseLevel(stage.replace('작은 섬', 'X\\u0062')), /format/)
+  assert.throws(() => parseLevel(' '.repeat(MAX_BYTES) + stage), /format/)
+  for (const value of [null, [], false, 3, { ...model(), onStart: 'demo' }]) {
+    assert.equal(validateLevel(value), 'format')
+  }
+})
+
+test('stage metadata accepts international names but excludes URLs, markup and hidden characters', () => {
+  for (const name of ['Soleil levant', '달빛 언덕', '夜空', 'Öppna Öar', 'يا قمر', 'तारे']) {
+    assert.equal(validateLevel({ ...model(), name }), null)
+  }
+  for (const name of ['', ' ', ' # ', 'x@y', 'https://example.invalid', 'A\u202eB', 'x\u200dy', '<div>', 'a'.repeat(33)]) {
+    assert.equal(validateLevel({ ...model(), name }), 'name')
+  }
+  assert.equal(validateLevel({ ...model(), author: 3 }), 'author')
+  assert.equal(validateLevel({ ...model(), theme: 'missing' }), 'theme')
+})
+
+test('markers are moved, not duplicated. Terrain and bounds are checked.', () => {
+  const level = model()
+  assert.equal(putTile(level, -1, 13, '#'), false)
+  assert.equal(putTile(level, COLS, 0, '#'), false)
+  assert.equal(putTile(level, 0, ROWS, '#'), false)
+  assert.equal(putTile(level, 1, 1, 'x'), false)
+  assert.equal(putTile(level, 6, 5, 'S'), true)
+  assert.equal(cells(level, 'S').length, 1)
+  assert.equal(validateLevel(level), 'ground')
+  putTile(level, 6, 6, '#')
+  assert.equal(validateLevel(level), null)
+  putTile(level, 6, 4, 'B')
+  assert.equal(validateLevel(level), 'ground')
+  putTile(level, 6, 5, '.')
+  assert.equal(validateLevel(level), 'markers')
+})
+
+test('the grid has fixed size and object limits', () => {
+  assert.equal(validateLevel({ ...model(), rows: [] }), 'grid')
+  const level = model()
+  level.rows[5] = '?'.repeat(COLS)
+  assert.equal(validateLevel(level), 'grid')
+  level.rows[5] = '*'.repeat(COLS)
+  assert.equal(validateLevel(level), 'stars')
+  level.rows.fill('^'.repeat(COLS), 0, 6)
+  assert.equal(validateLevel(level), 'objects')
+})

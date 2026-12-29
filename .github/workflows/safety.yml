@@ -1,0 +1,80 @@
+name: Contribution review
+
+# Main must control this check even when a fork proposes changes to the workflow.
+# No PR checkout, execution, imports, caches, artifacts, or repository secrets.
+# Keep write permissions confined to separate jobs with no repository checkout.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, edited, reopened, ready_for_review]
+
+permissions: {}
+concurrency:
+  group: safety-${{ github.event.number }}
+  cancel-in-progress: true
+
+jobs:
+  pending:
+    name: Start review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      statuses: write # Mark the PR head pending before a check or description edit.
+    steps:
+      - name: Mark this exact revision pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api --silent "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+            -f context=opengame-safety -f state=pending \
+            -f description='Checking content, rights declaration and security' \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+  inspect:
+    name: Inspect files as data
+    needs: pending
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read # Read the current PR metadata and verify revision IDs.
+    steps:
+      - name: Read only the trusted policy from main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Inspect metadata, tree entries and full blobs without executing them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/review.mjs
+
+  report:
+    name: Report review
+    needs: [pending, inspect]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      statuses: write # Publish the check result on the PR head, not on main.
+    steps:
+      - name: Report the required status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          RESULT: ${{ needs.inspect.result }}
+        run: |
+          state=failure
+          text='Review blocked. See the workflow summary.'
+          if [ "$RESULT" = success ]; then
+            state=success
+            text='Automated checks passed. Maintainer review still required.'
+          fi
+          gh api --silent "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+            -f context=opengame-safety -f state="$state" -f description="$text" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

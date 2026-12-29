@@ -1,0 +1,17 @@
+name: New idea / 아이디어
+description: Suggest a stage, mechanic, character or change. 코드가 없어도 됩니다.
+title: "[Idea] "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should happen in the game? / 게임에서 무슨 일이 일어나면 좋을까요?
+      description: One sentence is enough. Write in your language. 한 문장도 좋아요.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Public post. Use original ideas. No private details, illegal material or copied art.
+        공개 글입니다. 개인정보, 불법 자료, 무단으로 가져온 창작물은 올리지 마세요.
+        [Report a security issue privately / 보안 문제 비공개 신고](https://github.com/JeaSungLEE/OpenGame/security/advisories/new)

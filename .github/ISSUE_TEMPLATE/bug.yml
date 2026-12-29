@@ -1,0 +1,16 @@
+name: Game bug / 버그
+description: Tell us how to reproduce a gameplay or editor problem. 보안 문제는 비공개로 신고하세요.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and stage / 재현 방법과 스테이지
+      description: Include expected and actual behavior. 예상한 결과와 실제로 일어난 일을 알려주세요.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device / 브라우저와 기기
+      placeholder: Safari on iPhone

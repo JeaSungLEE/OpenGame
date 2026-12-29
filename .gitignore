@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+dist/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+*.log
+*.pem
+*.key
+.idea/
+.vscode/

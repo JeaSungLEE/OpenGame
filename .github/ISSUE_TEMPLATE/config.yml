@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private security report / 비공개 보안 신고
+    url: https://github.com/JeaSungLEE/OpenGame/security/advisories/new
+    about: Do not put private details in an issue. 민감한 내용은 공개하지 마세요.
+  - name: Safety and rights / 안전 및 권리
+    url: https://github.com/JeaSungLEE/OpenGame/security/policy
+    about: How to report a policy concern. 문제를 발견했을 때 신고하는 방법입니다.
