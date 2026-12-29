@@ -1,6 +1,6 @@
 import { ID, validateLevel } from './game/level.js'
 import { HZ, spawn } from './game/physics.js'
-import { renderScene } from './game/scene.js'
+import { showPicker } from './ui/picker.js'
 import { star } from './game/sprites.js'
 import { createPlayer } from './game/player.js'
 import { lettering } from './ui/lettering.js'
@@ -111,6 +111,8 @@ function setMode(next) {
   $('#test-controls').hidden = mode !== 'test'
   if (mode === 'edit') editor.enter()
   refresh()
+  // Landscape editors can scroll below the game. Bring the HUD back for play.
+  if (mode !== 'edit' && window.scrollY) window.scrollTo(0, 0)
 }
 
 function select(i, update = true) {
@@ -188,56 +190,7 @@ function won(state) {
 }
 
 function choose() {
-  const list = panel(t('choose'), 'picker')
-  const grid = make('div', 'stage-grid')
-  list.append(grid)
-  function showMore(offset = 0) {
-    for (const [delta, entry] of levels.slice(offset, offset + 12).entries()) {
-      const i = offset + delta
-      const { id, level } = entry
-      const item = button('', 'stage-card', null, () => select(i))
-      const preview = make('canvas')
-      preview.width = 512
-      preview.height = 256
-      renderScene(preview.getContext('2d'), level)(spawn(level), 0, [], true)
-      const top = make('span', 'card-label')
-      top.append(make('span', 'level-number', pad(i + 1)), make('span', 'level-name', titleOf(level)))
-      const meta = make('span', 'card-meta')
-      const best = record(id)
-      const mini = make('canvas')
-      mini.width = mini.height = 16
-      star(mini.getContext('2d'), 8, 8, false)
-      const total = level.rows.join('').split('*').length - 1
-      meta.append(mini, make('span', '', best.count + ' / ' + total))
-      if (best.ticks) meta.append(icon('clock'), make('span', '', clock(best.ticks / HZ, true)))
-      else if (level.author) meta.append(make('span', 'level-name', level.author))
-      item.append(preview, top, meta)
-      if (i === index) item.setAttribute('aria-current', 'true')
-      grid.append(item)
-    }
-    if (offset + 12 < levels.length) {
-      const more = button(t('loadMore'), 'secondary', 'plus', () => {
-        more.remove()
-        showMore(offset + 12)
-      })
-      list.append(more)
-    }
-  }
-  showMore()
-  list.append(button(t('shareStage'), 'text-button', 'link', async e => {
-    const url = location.href.split('#')[0] + '#stage/' + levels[index].id
-    const el = e.currentTarget
-    try {
-      await navigator.clipboard.writeText(url)
-      el.replaceChildren(icon('check'), document.createTextNode(t('copied')))
-    } catch {
-      const input = make('input')
-      input.readOnly = true
-      input.value = url
-      el.replaceWith(input)
-      input.select()
-    }
-  }))
+  showPicker(panel(t('choose'), 'picker'), levels, index, { record, select, build })
 }
 
 function pauseMenu() {
@@ -345,7 +298,9 @@ function init() {
   const label = make('span', '', t('edit'))
   label.dataset.t = 'edit'
   edit.append(label)
-  test.append(edit, labelButton(button('', 'plain-icon', 'restart', restart), t('restart')))
+  const retry = labelButton(button('', 'plain-icon', 'restart', restart), t('restart'))
+  retry.dataset.label = 'restart'
+  test.append(edit, retry)
   $('#frame').append(test)
   player.reduce(reduced)
   fromHash()

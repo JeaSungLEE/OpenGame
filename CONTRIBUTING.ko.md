@@ -13,7 +13,9 @@
 5. **JSON 복사**로 지도를 복사한 뒤 **GitHub에서 제출하기**를 누르세요. 이때 파일 이름과 내용이 GitHub의 새 파일 주소에 포함됩니다. 로그인 후 안내에 따라 포크를 만들고, 파일이 비어 있으면 복사한 내용을 붙여 넣으세요. JSON을 내려받아 [levels 폴더에 업로드](https://github.com/JeaSungLEE/OpenGame/upload/main/levels)해도 됩니다.
 6. 포크나 새 브랜치에 커밋하고 `JeaSungLEE/OpenGame`의 `main`으로 Pull Request를 여세요. 바꾼 내용과 출처, AI 사용 여부, 확인 방법을 적으세요. MIT로 공유할 권리와 안전을 확인한 뒤 동의하는 경우에만 확인란을 체크하세요.
 
-`levels/` 폴더에 JSON 파일 하나만 제출하세요. 예를 들어 `levels/cloud-path.json`을 올리면 검토와 병합을 거쳐 스테이지 목록에 나타나고 주소 끝에 `#stage/cloud-path`를 붙여 바로 열 수 있어요. 목록 파일을 따로 수정할 필요는 없어요.
+GitHub 커밋에는 작성자 정보가 남아요. 공개하기 전에 [커밋 이메일 설정](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)을 확인하세요. GitHub가 제공하는 비공개용 `noreply` 주소를 사용할 수 있어요.
+
+`levels/` 폴더에 JSON 파일 하나만 제출하세요. 예를 들어 `levels/cloud-path.json`을 올리면 검토와 병합을 거쳐 **스테이지 선택 → 커뮤니티**에 나타나고 주소 끝에 `#stage/cloud-path`를 붙여 바로 열 수 있어요. 지도를 연 뒤 **현재 지도 링크 복사**로 공유하세요. 목록 파일을 따로 수정할 필요는 없어요.
 
 ## AI와 함께 만들기
 

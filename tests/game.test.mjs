@@ -13,8 +13,18 @@ const routes = {
   '05-mirror-lake': '0030030000330000000000300000000500002',
   '06-sunbeam-stairs': '522222522522222252522222222225222222',
   '07-briar-falls': '222252222222222225222222222222222222',
-  '08-northern-lights': '2252225222255222222222222225222222222'
+  '08-northern-lights': '2252225222255222222222222225222222222',
+  'moonrise-loop': '25222222252522222222252222252222222113000030000000330000000000030000005',
+  'orchard-ascent': '0003000030000000252252102003300000000300000000022222522222252222252522222522222',
+  'red-sky-relay': '25252222242222215222225212112521122225222222',
+  'winter-crown': '5121322122522522222010052222222252222522222222213000003300000002'
 }
+
+test('every original stage has an all-star replay, in order', () => {
+  const originals = stages.filter(stage => !stage.community)
+  assert.deepEqual(originals.map(stage => stage.id), Object.keys(routes))
+  assert.equal(originals.map(stage => stage.level.rows.join('')).join('').split('*').length - 1, 79)
+})
 
 function advance(s, frames, dir = 0, jump = false) {
   for (let i = 0; i < frames; i++) tick(s, dir, jump && i === 0)
@@ -29,7 +39,7 @@ for (const [id, route] of Object.entries(routes)) {
     assert.equal(s.won, true)
     assert.equal(s.count, s.stars.length)
     assert.equal(s.falls, 0)
-    assert.equal(s.count, 5)
+    assert.ok(s.count > 0)
     const finish = s.ticks
     advance(s, 120, 1)
     assert.equal(s.ticks, finish, 'time freezes at the flag')

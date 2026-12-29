@@ -1,17 +1,28 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { catalog } from '../scripts/catalog.mjs'
+import { arrange, catalog } from '../scripts/catalog.mjs'
 import { COLS, ROWS, MAX_BYTES, parseLevel, serializeLevel, validateLevel, putTile, cells, emptyLevel } from '../site/game/level.js'
 
 const model = () => ({ ...emptyLevel(), name: '작은 섬' })
 test('every stage round-trips and has a stable unique id', () => {
   const levels = JSON.parse(catalog())
-  assert.ok(levels.length >= 8)
+  assert.equal(levels.filter(stage => !stage.community).length, 12)
   assert.equal(new Set(levels.map(entry => entry.id)).size, levels.length)
   for (const entry of levels) {
     assert.equal(validateLevel(entry.level), null)
     assert.deepEqual(parseLevel(serializeLevel(entry.level)), entry.level)
   }
+})
+
+test('a single new file becomes a community stage without replacing the first game', () => {
+  const originals = JSON.parse(catalog()).filter(stage => !stage.community)
+  const submitted = { id: '000-new-island', level: model(), community: false }
+  const ordered = arrange([{ ...submitted, id: 'sunrise' }, ...originals.toReversed(), submitted])
+  assert.deepEqual(ordered.slice(0, 12), originals)
+  assert.deepEqual(ordered.slice(12).map(stage => stage.id), ['000-new-island', 'sunrise'])
+  assert.ok(ordered.slice(12).every(stage => stage.community))
+  assert.throws(() => arrange(originals.slice(1)), /Missing original stage/)
+  assert.equal(validateLevel({ ...model(), community: false }), 'format')
 })
 
 test('the stage format has no script fields or escaped and duplicate keys', () => {

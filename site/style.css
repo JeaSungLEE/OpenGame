@@ -288,7 +288,30 @@ h3 { font-size: 17px; }
 .key-list { display: grid; gap: 2px; background: #15132b; padding: 12px 17px; border-radius: 12px; }
 .key-list > div { gap: 7px; font-size: 14px; min-height: 35px; }
 .key-list span { margin-right: auto; }
-.picker { width: min(980px, 92vw); }
+.picker { width: min(980px, 94vw); max-height: min(94svh, 890px); }
+.picker .dialog-head { margin-bottom: 9px; }
+.stage-filters, .stage-total, .stage-pages, .picker-actions { display: flex; align-items: center; gap: 6px; }
+.stage-filters { flex-wrap: wrap; }
+.stage-filters button, .stage-total {
+  font-weight: 700;
+  padding: 0 14px;
+  min-height: 40px;
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.stage-filters button:hover { background: var(--soft); }
+.stage-filters button[aria-pressed="true"] { background: #443878; color: #f1ebff; }
+.stage-total { margin-inline-start: auto; padding: 0 4px; font-variant-numeric: tabular-nums; color: var(--lemon); }
+.stage-total canvas { width: 21px; height: 21px; }
+.stage-pages { justify-content: center; gap: 20px; font-variant-numeric: tabular-nums; }
+.picker-actions { justify-content: space-between; }
+.picker-actions .text-button { padding: 0 8px; min-height: 40px; }
+.first-stage { grid-column: 1 / -1; text-align: center; padding: 32px 0; }
+.first-stage img { image-rendering: pixelated; margin-bottom: 14px; }
+.first-stage p { max-width: 390px; margin: 12px auto 20px; text-wrap: balance; word-break: keep-all; }
+.first-stage .primary { min-width: 150px; }
 .stage-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
 .stage-card {
   min-width: 0;
@@ -306,9 +329,11 @@ h3 { font-size: 17px; }
 .stage-card > canvas { width: 100%; }
 .card-label, .card-meta { padding: 0 10px; gap: 7px; min-width: 0; }
 .card-label { font-weight: 750; padding-top: 3px; font-size: 15px; }
-.card-meta { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; gap: 5px; }
+.card-meta, .card-author { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; gap: 5px; }
+.card-author { padding: 0 10px; }
+.card-meta { margin-top: auto; }
 .card-meta canvas { height: 17px; width: 17px; }
-.card-meta .icon, .card-meta .level-name { margin-left: auto; }
+.card-meta .icon { margin-left: auto; }
 .card-meta .icon { width: 15px; height: 15px; }
 
 /* Workshop */
@@ -316,7 +341,7 @@ h3 { font-size: 17px; }
 .world[data-mode="edit"] #game { cursor: crosshair; }
 .world[data-mode="edit"] .header { margin-bottom: 16px; }
 .world[data-mode="edit"] footer { margin-top: 8px; }
-#editor-tools { padding: 14px 16px 10px; display: grid; gap: 12px; }
+#editor-tools { padding: 14px 16px 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .brushes, .edit-commands, .edit-options, .edit-actions { display: flex; gap: 8px; align-items: center; }
 .brush {
   display: flex;
@@ -413,9 +438,10 @@ select { cursor: pointer; }
   .square .icon, .score .icon { width: 19px; height: 19px; }
   .brushes { gap: 5px; }
   .brush { flex-direction: column; height: 61px; gap: 2px; font-size: 12px; }
-  .edit-options { flex-wrap: wrap; }
-  .edit-options .primary, .edit-options .secondary { flex: 1; }
-  .edit-commands { margin-right: 25%; }
+  .edit-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .stage-input { grid-column: span 3; }
+  .edit-options .primary, .edit-options .secondary { grid-column: span 2; }
+  .edit-commands { grid-column: span 2; justify-content: space-between; }
   .playtest-badge { top: auto; bottom: 14px; }
 }
 @media (pointer: coarse), (max-width: 670px) {
@@ -485,26 +511,123 @@ select { cursor: pointer; }
   #ideas { flex: none; }
   .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .card-label { font-size: 13px; gap: 4px; }
-  .card-label, .card-meta { padding-inline: 6px; }
+  .card-label, .card-meta, .card-author { padding-inline: 6px; }
   .card-meta { font-size: 11px; gap: 3px; }
+  .stage-filters { gap: 2px; }
+  .stage-filters button { padding-inline: 9px; font-size: 13px; }
+  .stage-total { gap: 4px; padding: 0; font-size: 13px; }
+  .stage-total canvas { width: 16px; height: 16px; }
+  .picker-actions .text-button { padding: 0 4px; font-size: 13px; gap: 5px; }
   dialog { padding: 16px; border-radius: 16px; }
   h2 { font-size: 20px; }
   .brushes { display: grid; grid-template-columns: repeat(4, 1fr); }
   .brush { height: 47px; flex-direction: row; gap: 4px; }
-  .edit-commands { margin: 0; justify-content: space-evenly; width: 100%; }
-  .edit-commands button { width: 22%; }
+  .stage-input { grid-column: span 4; }
+  .edit-options select { grid-column: span 2; }
+  .edit-commands { grid-column: 1 / -1; justify-content: space-evenly; }
+  .edit-commands button { width: 18%; }
   .edit-options { gap: 6px; }
   .edit-options .secondary, .edit-options .primary { padding: 0 6px; font-size: 13px; gap: 4px; white-space: nowrap; }
   .edit-options .icon { width: 17px; height: 17px; }
 }
 @media (max-width: 374px) {
-  .brand img { display: none; }
   .touch { padding: 12px; }
-  footer .icon-link, .edit-options .secondary .icon { display: none; }
+  footer .icon-link, .edit-options .primary .icon, .edit-options .secondary .icon { display: none; }
+  .stage-filters button { padding-inline: 5px; font-size: 12px; }
+  .stage-total { font-size: 12px; gap: 2px; }
+  .picker-actions .text-button { font-size: 12px; }
   .brush { font-size: 11px; gap: 2px; }
   .score-clock .icon { display: none; }
   .score { padding-inline: 7px; }
   .card-meta .icon { display: none; }
+}
+
+/* Keep both mode names legible on phones. A second row also leaves room for
+   the repository and language controls without shrinking their hit areas. */
+@media (max-width: 670px) and (orientation: portrait) {
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    row-gap: 12px;
+    margin-bottom: 13px;
+    padding-inline: 0;
+  }
+  .header h1 { justify-self: start; }
+  .brand img { width: 34px; height: 34px; }
+  #logo { height: clamp(18px, 6vw, 24px); }
+  .links { grid-area: 1 / 2; gap: 12px; }
+  .links .github { width: auto; padding: 0 10px; background: var(--panel); border: 1px solid var(--rim); }
+  .links .github span { display: inline; }
+  .modes { grid-column: 1 / -1; display: flex; }
+  .modes button { width: auto; height: 40px; flex: 1; gap: 8px; font-size: 15px; }
+  .modes button span { position: static; clip-path: none; }
+  .world:not(.theater):not([data-mode="edit"]) .viewport { height: clamp(222px, 100svh - 355px, 106vw); }
+}
+@media (max-width: 369px) and (orientation: portrait) {
+  .links { gap: 8px; }
+  .links .github { padding-inline: 7px; }
+  .links .github .icon { display: none; }
+}
+@media (pointer: coarse) and (min-width: 671px) and (orientation: portrait) {
+  .world:not(.theater):not([data-mode="edit"]) .viewport { aspect-ratio: 1.52; }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .world:not(.theater) { padding: 8px; }
+  .world:not(.theater) .app { width: min(96vw, 100vw - 16px, max(890px, 191svh)); }
+  .world:not([data-mode="edit"]) .viewport { height: auto; aspect-ratio: 2; }
+  .header { min-height: 42px; margin: 0 0 12px; }
+  .toolbar { min-height: 52px; padding-block: 4px; }
+}
+
+/* Keep the jump and direction keys under the player's thumbs in landscape.
+   Only the buttons intercept input. The rest of the canvas accepts taps. */
+@media (pointer: coarse) and (max-height: 685px) and (orientation: landscape) {
+  .world:not(.theater):not([data-mode="edit"]) { align-content: start; padding: 6px 0; }
+  .world:not(.theater):not([data-mode="edit"]) .app {
+    width: min(96vw, 100vw - env(safe-area-inset-left) - env(safe-area-inset-right), (100svh - 70px) * 2);
+  }
+  .world:not(.theater):not([data-mode="edit"]) .header { margin-bottom: 8px; min-height: 44px; }
+  .world:not(.theater) .modes { position: static; transform: none; padding: 3px; }
+  .world:not(.theater) .modes button { height: 38px; min-width: 0; padding-inline: 12px; }
+  .world:not(.theater):not([data-mode="edit"]) .frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .world:not(.theater) .viewport { grid-area: 1 / 1; min-width: 0; }
+  .world:not(.theater) .touch {
+    grid-area: 1 / 1;
+    align-self: end;
+    z-index: 1;
+    padding: 6px 10px;
+    pointer-events: none;
+    background: transparent;
+  }
+  .world:not(.theater) .touch button { width: 62px; height: 44px; opacity: .78; pointer-events: auto; border-radius: 12px; }
+  .world:not(.theater) .touch .jump { width: 106px; }
+  .world:not(.theater) .playtest-badge { top: auto; bottom: 9px; }
+  .world:not(.theater) .game-buttons { gap: 6px; }
+  .world:not(.theater) .hud { padding: 10px; }
+  .world:not(.theater) .score, .world:not(.theater) .square { height: 33px; }
+  .world:not(.theater) .square { width: 33px; }
+}
+@media (pointer: coarse) and (max-height: 455px) and (orientation: landscape) {
+  .brand img { width: 32px; height: 32px; }
+  #logo { height: 20px; }
+  .links { gap: 8px; }
+  .links .github { width: 36px; padding: 0; }
+  .github span, .github .icon-link { display: none; }
+  .modes button { font-size: 14px; }
+}
+@media (pointer: coarse) and (max-height: 315px) and (orientation: landscape) {
+  .modes button span { position: absolute; clip-path: inset(50%); }
+}
+@media (max-width: 374px) and (orientation: landscape) {
+  .brand img { display: none; }
+}
+@media (min-width: 510px) and (max-width: 670px) and (min-height: 316px) and (orientation: landscape) {
+  .modes button { width: auto; padding-inline: 12px; }
+  .modes button span { position: static; clip-path: none; }
 }
 
 /* A browser without a fullscreen API can still enter theater layout. */
@@ -527,13 +650,6 @@ select { cursor: pointer; }
   .theater .viewport { aspect-ratio: auto; height: calc(100dvh - 110px); }
   .theater .touch { padding-bottom: max(env(safe-area-inset-bottom), 16px); }
 }
-@media (orientation: landscape) and (max-height: 550px) {
-  .world:not(.theater) { padding: 8px; }
-  .world:not(.theater) .app { width: min(96vw, 191svh); }
-  .world:not([data-mode="edit"]) .viewport { height: auto; aspect-ratio: 2; }
-  .header { min-height: 42px; margin: 0 0 12px; }
-  .toolbar { min-height: 52px; padding-block: 4px; }
-}
 @media (orientation: landscape) and (pointer: coarse), (orientation: landscape) and (max-width: 670px) {
   .theater .touch {
     position: absolute;
@@ -552,7 +668,6 @@ select { cursor: pointer; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-
 #pan-row, #zoom { display: none; }
 @media (max-width: 850px) {
   #zoom { display: inline-flex; }
@@ -561,7 +676,4 @@ select { cursor: pointer; }
   #pan { flex: 1; accent-color: var(--iris); height: 28px; cursor: grab; }
   .world[data-mode="edit"] .viewport.zoom { aspect-ratio: 1; height: auto; }
   .world[data-mode="edit"] .zoom #game { width: 200%; height: auto; }
-}
-@media (max-width: 670px) {
-  .edit-commands button { width: 18%; }
 }
