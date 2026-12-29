@@ -18,12 +18,12 @@ Start with [Moonlit Meadow](https://jeasunglee.github.io/OpenGame/#stage/01-moon
 | --- | --- |
 | Play / 플레이 | Move with **← →** or **A D**. Press **Space**, **↑** or **W** again in the air to double jump. **R** restarts. On touchscreens use the arrows and Jump. |
 | Add a stage / 스테이지 추가 | [Build](https://jeasunglee.github.io/OpenGame/#build) → Test → Contribute. One file in [`levels/`](levels/) becomes a playable stage after review and merge. |
-| Make something with AI / AI와 만들기 | In Build, choose **Build with AI**. Copy the prompt, add your idea and paste the returned JSON into the editor. No API key required. |
+| Make something with AI / AI와 만들기 | Choose **Build with AI**. Copy the prompt, add your idea and paste the returned JSON. Use **Find a route** to preview a run. [Coding agent guide](AGENTS.md). |
 | Change the rules or art / 규칙과 그림 변경 | Follow the [contribution guide](CONTRIBUTING.md) or [한국어 기여 안내](CONTRIBUTING.ko.md). |
 | Suggest something / 아이디어 제안 | [Open an idea](https://github.com/JeaSungLEE/OpenGame/issues/new?template=idea.yml) in your own language. A single sentence is enough. |
 | Report a problem / 문제 신고 | [Gameplay bug](https://github.com/JeaSungLEE/OpenGame/issues/new?template=bug.yml) · [Security, safety and rights](SECURITY.md) |
 
-**처음이라면** 상단의 **만들기**에서 발판을 옮겨 보세요. **AI와 만들기**로 지도 초안을 가져올 수도 있어요. **테스트**에서 직접 뛰어본 뒤 **기여하기**를 누르면 GitHub에 제출할 파일을 만들 수 있어요. [한국어 기여 안내](CONTRIBUTING.ko.md)에 화면별 순서를 정리했습니다.
+**처음이라면** 상단의 **만들기**에서 발판을 옮겨 보세요. **AI와 만들기**로 지도 초안을 가져올 수도 있어요. **완주 경로 찾기**로 토끼가 뛸 길을 미리 보고 **테스트**로 직접 뛰어보세요. **기여하기**를 누르면 GitHub에 제출할 파일을 만들 수 있어요. [한국어 기여 안내](CONTRIBUTING.ko.md)에 화면별 순서를 정리했습니다.
 
 ## Run locally / 로컬 실행
 
