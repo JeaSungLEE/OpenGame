@@ -6,6 +6,7 @@ import { rect } from '../game/pixel.js'
 import { $, $$, make, button, labelButton, icon, load, store, erase } from './ui.js'
 import { t, issueText, titleOf } from './lang.js'
 import { askAI, contribute as submit } from './share.js'
+import { previewRoute } from './preview.js'
 
 const copy = level => structuredClone(level)
 
@@ -276,7 +277,13 @@ export function createEditor(canvas, actions) {
     const status = make('span')
     status.id = 'editor-status'
     status.setAttribute('role', 'status')
-    root.append(tools, status)
+    const detail = make('div', 'editor-detail')
+    const route = button(t('route'), 'text-button', 'map', () => {
+      if (valid()) previewRoute(copy(draft), actions)
+    })
+    route.id = 'find-route'
+    detail.append(status, route)
+    root.append(tools, detail)
   }
   function valid() {
     const issue = validateLevel(draft)

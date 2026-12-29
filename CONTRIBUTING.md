@@ -7,7 +7,7 @@ Anyone can contribute in any language. You can [suggest a change](https://github
 ## Send a stage in a browser
 
 1. Open **Build**. Your last draft opens automatically. Use **+** to start from scratch or remix the stage you were playing.
-2. Pick a brush and draw. Right-click to erase, or use the eraser. Choose **Test** and try to reach the flag. Check that every star can be collected. Return to the editor to make changes.
+2. Pick a brush and draw. Right-click to erase, or use the eraser. Choose **Find a route** to preview a run. Yellow squares mark jumps and spring launches. Choose **Test** to reach the flag yourself and check that every star can be collected. Return to the editor to make changes.
 3. Name the stage. Choose **Contribute**. You can include a public nickname. Leave it empty for no in-game credit. Do not use a real name, email or contact details.
 4. Copy the JSON as a backup, then choose **Submit on GitHub**. This sends the file name and contents to GitHub in the new-file URL. Sign in and fork if prompted. If the file is empty, paste the JSON. If needed, download the file and [upload it to the levels folder](https://github.com/JeaSungLEE/OpenGame/upload/main/levels).
 5. Commit to your fork or a new branch. Open a pull request to `JeaSungLEE/OpenGame` on `main`. Explain the change and sources, including AI assistance. Read the rights and safety declaration, then check the box if true.
@@ -21,6 +21,10 @@ A stage needs just one `levels/your-stage.json` file. No index edits are needed.
 Select **Build with AI** in the editor. Copy the prompt and add your own idea, for example “Make a sunrise course where the easiest route crosses three clouds and the last star needs a spring.” Paste the returned JSON or open a JSON file. The editor validates the format before replacing your draft. Use Undo if you change your mind.
 
 The game does not contact an AI provider. Only paste data you intend to share with your chosen tool. Never give it secrets. Review its output and check that you have the rights to publish it. You remain responsible for what you submit.
+
+For a coding assistant, point it to [the repository guide](AGENTS.md) and try “Make one new sunset stage with two consecutive springs. Find a run that collects every star and show the test results.” To check a file yourself, run `npm run playtest -- levels/your-stage.json` with its actual path.
+
+The command and editor use the same local search. It tries runs up to 12.8 seconds and can miss good routes, so always playtest by hand too. Watching a route leaves the draft and personal records untouched.
 
 ## Stage format
 

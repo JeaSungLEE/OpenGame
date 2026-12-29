@@ -373,6 +373,12 @@ select { cursor: pointer; }
 .stage-input { flex: 1; }
 .edit-options .primary, .edit-options .secondary { min-height: 44px; height: 44px; padding: 0 13px; font-size: 14px; gap: 6px; }
 .edit-commands { gap: 0; }
+.editor-detail { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-block: -5px; }
+#find-route { flex: none; gap: 6px; padding: 0 8px; min-height: 34px; font-size: 14px; }
+#find-route .icon { width: 17px; height: 17px; }
+.route-preview { width: min(730px, 94vw); }
+.route-preview canvas { width: 100%; border-radius: 12px; }
+.route-result { font-size: 17px; font-weight: 750; color: var(--lemon); font-variant-numeric: tabular-nums; }
 #editor-status { text-align: left; font-size: 13px; color: var(--dim); }
 #editor-status.problem, #dialog-body .problem { color: #ffd089; }
 #dialog-body textarea {
@@ -529,6 +535,8 @@ select { cursor: pointer; }
   .edit-options { gap: 6px; }
   .edit-options .secondary, .edit-options .primary { padding: 0 6px; font-size: 13px; gap: 4px; white-space: nowrap; }
   .edit-options .icon { width: 17px; height: 17px; }
+  #find-route { font-size: 13px; min-height: 38px; }
+  .route-preview button { padding-inline: 10px; font-size: 14px; gap: 6px; }
 }
 @media (max-width: 374px) {
   .touch { padding: 12px; }
