@@ -15,6 +15,7 @@ We maintain the current `main` branch and the game published from it. Security i
 ## How the project limits risk
 
 - The browser reads a same-origin catalog of bounded, validated stage data. Stage strings are displayed as text. Contributors cannot embed executable scripts, remote assets, arbitrary HTML or links in a level.
+- The editor screens names and nicknames for possible contact information before submission. The trusted review also checks PR titles and descriptions, common attachment and media patterns, and the rights declaration. It does not download media or follow external links.
 - The game uses no third-party runtime packages or hosted AI. No credentials belong in the repository. The site does not inject or evaluate contributor expressions. A restrictive content security policy is set in the HTML.
 - The trusted review runs on `pull_request_target` so a proposed policy cannot replace the check evaluating it. This is a sensitive trigger. Its inspection job only checks out the trusted default branch, fetches tree and blob data from the GitHub API with read permissions and never executes proposed code. Separate jobs with only commit-status permissions report the decision on the proposed commit.
 - The separate `pull_request` job can run proposed tests after authorization. It has read-only repository permissions, no project secrets, no shared cache and no deployment access. Do not approve a fork run blindly.

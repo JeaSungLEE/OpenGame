@@ -19,6 +19,13 @@ export function validLabel(text, max = 32) {
     LABEL.test(text) && !HIDDEN.test(text) && !/\p{M}{3}/u.test(text)
 }
 
+function containsContact(text) {
+  if (!text) return false
+  const compact = text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
+  return /\p{Nd}{7}/u.test(compact) ||
+    /(?:http|discordgg|bitly|kakaotalk|카카오톡|텔레그램|telegramme|whatsapp)/u.test(compact)
+}
+
 // Codes, never arbitrary input, go to UI messages and workflow logs.
 export function validateLevel(level) {
   if (!level || typeof level !== 'object' || Array.isArray(level) ||
@@ -26,6 +33,7 @@ export function validateLevel(level) {
   if (!validLabel(level.name) ||
       ('nameKo' in level && !validLabel(level.nameKo))) return 'name'
   if ('author' in level && !validLabel(level.author, 20)) return 'author'
+  if ([level.name, level.nameKo, level.author].some(containsContact)) return 'contact'
   if (!THEMES.includes(level.theme)) return 'theme'
   if (!Array.isArray(level.rows) || level.rows.length !== ROWS ||
       level.rows.some(row => typeof row !== 'string' || row.length !== COLS ||

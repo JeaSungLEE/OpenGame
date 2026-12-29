@@ -234,7 +234,8 @@ function about() {
   const info = panel(t('about'))
   info.append(...['story', 'policy', 'privacy'].map(k => make('p', '', t(k))),
     external(t('guideline'), repo + '/blob/main/' + (ko() ? 'CONTRIBUTING.ko.md' : 'CONTRIBUTING.md'), 'secondary', 'branch'),
-    external(t('report'), repo + '/security/policy', 'secondary', 'help'))
+    external(t('report'), repo + '/security/policy', 'secondary', 'help'),
+    external(t('license'), './LICENSE.txt', 'text-button'))
   if (mode !== 'play') return
   info.append(button(t('remove'), 'text-button', 'restart', () => {
     const confirm = panel(t('confirmRemove'))

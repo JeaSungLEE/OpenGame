@@ -171,7 +171,7 @@ export function createEditor(canvas, actions) {
       const saved = load('draft')
       // A half-built stage may legitimately be missing the flag or have no name.
       const safe = saved && typeof saved === 'object' && typeof saved.name === 'string' &&
-        saved.name.length <= 32 && !['format', 'grid', 'theme', 'name', 'author']
+        saved.name.length <= 32 && !['format', 'grid', 'theme', 'name', 'author', 'contact']
           .includes(validateLevel({ ...saved, name: 'Stage' }))
       draft = safe ? saved : remix()
     }

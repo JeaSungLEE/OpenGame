@@ -65,6 +65,26 @@ function securitySignals(text) {
   return found
 }
 
+// Do not fetch or render links in a proposal. Ordinary source citations can
+// stay in the text for a maintainer to verify. Only the pinned preview is bundled.
+function markdownSignals(text, readme = false) {
+  const source = text.normalize('NFKC')
+  const body = readme ? source.replace(/!\[[^\]\r\n]{0,240}\]\(docs\/game\.png\)/g, '') : source
+  const embedded = /!\[[^\]\r\n]{0,512}\]\s*[\[(]|<\s*(?:img|picture|audio|video|iframe|object|embed|svg|source|script)\b/i
+  const attachment = /(?:github\.com\/user-attachments\/|user-images\.githubusercontent\.com\/|https?:\/\/[^\s<>()]{1,512}\.(?:webp|png|jpe?g|svg|gif|avif|mp[34]|mov|webm|m4a|ogg|wav|zip|pdf|exe)(?:\b|$))/i
+  const active = /(?:javascript|vbscript):|data:(?:text|application|image)\//i
+  if (embedded.test(body) || attachment.test(body) || active.test(body)) {
+    return ['unreviewed attachment, embedded media or active link']
+  }
+  return []
+}
+
+const csp = [
+  "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self'",
+  "connect-src 'self'", "base-uri 'none'", "form-action 'none'", "object-src 'none'",
+  "worker-src 'none'", "frame-src 'none'"
+].join('; ')
+
 function siteSignals(path, text) {
   const found = []
   if (/\b(?:eval|Function|atob|WebSocket|XMLHttpRequest|EventSource|Worker|sendBeacon|insertAdjacentHTML|document\.write(?:ln)?)\s*\(|\b(?:innerHTML|outerHTML|srcdoc|document\.cookie|serviceWorker|indexedDB)\b/i.test(text)) {
@@ -83,9 +103,12 @@ function siteSignals(path, text) {
   if (path === 'site/icon.svg' && /<\s*(?:script|a|use|image|animate|set|style)\b/i.test(text)) found.push('active SVG')
   if (path === 'site/index.html') {
     const scripts = text.match(/<script\b[^>]*>/gi) ?? []
+    const policy = '<meta http-equiv="Content-Security-Policy" content="' + csp + '">'
+    const start = /^<!doctype html>\s*<html lang="en">\s*<head>\s*<meta charset="utf-8">\s*/i.exec(text)
     if (scripts.length !== 1 || scripts[0] !== '<script type="module" src="./main.js">' ||
-        !text.includes("default-src 'none'") || !text.includes("base-uri 'none'") ||
-        !text.includes("form-action 'none'")) found.push('unexpected HTML entry point')
+        !start || !text.startsWith(policy, start[0].length)) {
+      found.push('unexpected HTML entry point or content security policy')
+    }
   }
   return found
 }
@@ -105,16 +128,18 @@ export function inspect(path, data) {
     return ['expected UTF-8 text']
   }
   const found = securitySignals(text)
+  if (path === 'LICENSE') {
+    const original = '031536f814fed0022eed6d90493f56a6a5f8093a8850c606c8afda4424c394bd'
+    if (createHash('sha256').update(text.replaceAll('\r\n', '\n')).digest('hex') !== original) {
+      found.push('changes to the project license require separate policy review')
+    }
+  }
+  if (path.endsWith('.md')) found.push(...markdownSignals(text, path === 'README.md'))
   if (path.startsWith('levels/')) {
     try {
-      const level = parseLevel(text)
-      const label = [level.name, level.nameKo, level.author].filter(Boolean).join('\n')
-      if (/(?:\d[ -]?){7,}/.test(label)) found.push('possible private information')
-      if (/(?:https?|discordgg|bitly|kakaotalk|카카오톡|텔레그램)/i.test(label.replace(/\s/g, ''))) {
-        found.push('contact or advertising')
-      }
-    } catch {
-      found.push('invalid stage data')
+      parseLevel(text)
+    } catch (error) {
+      found.push(error.message === 'contact' ? 'possible contact or private information' : 'invalid stage data')
     }
   }
   if (path !== 'scripts/policy.mjs' && path !== 'tests/policy.test.mjs') {
@@ -130,11 +155,33 @@ export function inspect(path, data) {
   return [...new Set(found)]
 }
 
+// Look for a standalone checkbox outside HTML comments and fenced examples.
+function declaresRights(body) {
+  let fence = ''
+  let comment = false
+  for (const line of body.replaceAll('\r', '').split('\n')) {
+    if (fence) {
+      const marker = line.trim()
+      if (marker.length >= fence.length && [...marker].every(char => char === fence[0])) fence = ''
+      continue
+    }
+    if (comment || line.includes('<!--')) {
+      const start = line.lastIndexOf('<!--')
+      const end = line.lastIndexOf('-->')
+      if (start !== end) comment = start > end
+      continue
+    }
+    const open = /^ {0,3}(`{3,}|~{3,})/.exec(line)
+    if (open) fence = open[1]
+    else if (/^- \[[xX]\] /.test(line) && line.slice(6).trim() === DECLARATION) return true
+  }
+  return false
+}
+
 export function inspectProposal({ title, body }) {
   const text = [title, body].join('\n')
-  const found = [...securitySignals(text), ...contentSignals(text)]
-  const lines = (body || '').replaceAll('\r', '').split('\n')
-  if (!lines.some(line => /^- \[[xX]\] /.test(line) && line.slice(6).trim() === DECLARATION)) {
+  const found = [...securitySignals(text), ...contentSignals(text), ...markdownSignals(text)]
+  if (!declaresRights(body || '')) {
     found.push('read and tick the MIT and safety declaration in the PR template')
   }
   return found
