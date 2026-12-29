@@ -24,5 +24,6 @@ function copySite(folder = '') {
 rmSync(output, { recursive: true, force: true })
 mkdirSync(output)
 copySite()
+writeFileSync(new URL('LICENSE.txt', output), readRegular(new URL('../LICENSE', import.meta.url), MAX_FILE))
 writeFileSync(new URL('stages.json', output), data)
 console.log('Built dist/ with %d stages.', JSON.parse(data).length)

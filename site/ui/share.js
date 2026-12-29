@@ -116,11 +116,14 @@ export function contribute(level, actions, changed) {
     const proposed = { ...level }
     delete proposed.author
     if (author.value.trim()) proposed.author = author.value.trim()
-    const bad = !!validateLevel(proposed)
-    issue.hidden = !bad
-    go.hidden = bad
-    copy.disabled = download.disabled = bad
-    if (bad) return
+    const problem = validateLevel(proposed)
+    issue.hidden = !problem
+    go.hidden = copy.disabled = download.disabled = !!problem
+    if (problem) {
+      issue.textContent = issueText(problem)
+      go.removeAttribute('href')
+      return
+    }
     if (proposed.author) level.author = proposed.author
     else delete level.author
     changed()

@@ -26,6 +26,10 @@ The game does not contact an AI provider. Only paste data you intend to share wi
 
 Start with [Moonlit Meadow](levels/01-moonlit-meadow.json). The [validator](site/game/level.js) is shared by the game and the checks.
 
+Keep contact details, messaging invites and runs of seven or more digits out of stage names and nicknames. The editor and the PR check both screen for these patterns.
+
+Use text to describe your change. You can cite a source with an ordinary link. Do not embed media or upload attachments to the PR. Keep the declaration in the template outside comments and code blocks.
+
 | Field | Values |
 | --- | --- |
 | `name` | 1–32 characters. Start with a letter or number. Spaces, apostrophes, hyphens and exclamation marks are allowed. |

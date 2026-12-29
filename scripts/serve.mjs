@@ -19,6 +19,7 @@ const server = createServer((req, res) => {
   const path = req.url.split('?')[0].replace(/^\/(?:OpenGame\/)?/, '') || 'index.html'
   try {
     if (path === 'stages.json') return done(200, catalog(), mime['.json'])
+    if (path === 'LICENSE.txt') return done(200, readRegular(new URL('../LICENSE', import.meta.url), MAX_FILE))
     if (!/^(index\.html|style\.css|icon\.svg|main\.js|(ui|game)\/[a-z-]+\.js)$/.test(path)) return done(404)
     const url = new URL('../site/' + path, import.meta.url)
     done(200, readRegular(url, MAX_FILE), mime[extname(path)])

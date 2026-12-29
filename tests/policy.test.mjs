@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { inspect, inspectProposal, contentSignals, DECLARATION, MAX_FILE, safePath } from '../scripts/policy.mjs'
+import { validateLevel } from '../site/game/level.js'
 import { review } from '../scripts/review.mjs'
 
 const base = 'a'.repeat(40)
@@ -31,9 +32,51 @@ test('declaration must be an affirmative line, including on the bilingual templa
   const template = readFileSync('.github/pull_request_template.md', 'utf8')
   assert.deepEqual(inspectProposal(pr), [])
   assert.deepEqual(inspectProposal({ ...pr, body: template.replace('[ ]', '[X]') }), [])
-  for (const body of [template, null, '- [x] yes', '> ' + pr.body]) {
+  for (const body of [template, null, '- [x] yes', '> ' + pr.body, '<!--\n' + pr.body + '\n-->',
+    '~~~\n' + pr.body + '\n~~~', '```text\n' + pr.body + '\n```']) {
     assert.ok(inspectProposal({ ...pr, body }).length > 0)
   }
+})
+
+test('contact details are rejected by the editor and by trusted review before sharing', () => {
+  for (const label of ['Island 012-3456', '１２３４５６７８', '١٢٣٤٥٦٧٨', 'D I S C O R D gg', '텔 레 그 램']) {
+    for (const key of ['name', 'nameKo', 'author']) {
+      const level = { ...JSON.parse(data), [key]: label }
+      assert.equal(validateLevel(level), 'contact')
+      assert.ok(check(path, JSON.stringify(level)).includes('possible contact or private information'))
+    }
+  }
+  assert.equal(validateLevel({ ...JSON.parse(data), name: 'Moon 2026' }), null)
+})
+
+test('PRs and Markdown cannot embed unchecked media, attachments or active links', () => {
+  for (const text of ['![map](https://example.invalid/map.gif)', '<img src="map.jpg">',
+    'https://github.com/user-attachments/assets/fixture', 'https://example.invalid/clip.mp4?raw=1',
+    '[open](javascript:test)', '<video controls>', '![preview][pic]']) {
+    const body = text + '\n' + pr.body
+    assert.ok(inspectProposal({ ...pr, body }).includes('unreviewed attachment, embedded media or active link'))
+    assert.ok(check('docs/guide.md', text).length)
+  }
+  const link = '[Credits](https://example.invalid/credits)'
+  assert.deepEqual(inspectProposal({ ...pr, body: link + '\n' + pr.body }), [])
+  assert.deepEqual(inspect('README.md', readFileSync('README.md')), [])
+})
+
+test('the shipped entry point keeps its complete restrictive content security policy', () => {
+  const html = readFileSync('site/index.html', 'utf8')
+  assert.deepEqual(check('site/index.html', html), [])
+  assert.ok(check('site/index.html', html.replace('<meta http-equiv', '<!-- <meta http-equiv')).length)
+  for (const change of ["script-src 'self'", "connect-src 'self'", "worker-src 'none'", "frame-src 'none'"]) {
+    assert.ok(check('site/index.html', html.replace(change, change.split(' ')[0] + ' *')).length)
+  }
+})
+
+test('the project license stays intact and is linked from the web game', () => {
+  const license = readFileSync('LICENSE', 'utf8').replaceAll('\r\n', '\n')
+  assert.deepEqual(check('LICENSE', license), [])
+  assert.deepEqual(check('LICENSE', license.replaceAll('\n', '\r\n')), [])
+  assert.ok(check('LICENSE', license.replace('MIT License', 'Another License')).length)
+  assert.match(readFileSync('site/index.html', 'utf8'), /rel="license" href="\.\/LICENSE\.txt"/)
 })
 
 test('attestation does not override content and rights warnings', () => {

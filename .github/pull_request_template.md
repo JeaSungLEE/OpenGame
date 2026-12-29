@@ -1,6 +1,7 @@
 ## What did you add? / 무엇을 더했나요?
 
-<!-- One sentence is enough. 한 줄이면 충분해요. -->
+<!-- One sentence is enough. Use text only, no media or attachments.
+     글 한 줄이면 충분해요. 이미지나 파일을 첨부하지 마세요. -->
 
 ## Source and test / 출처와 테스트
 
