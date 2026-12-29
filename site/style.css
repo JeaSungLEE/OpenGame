@@ -141,6 +141,20 @@ canvas { image-rendering: pixelated; display: block; }
   background: #242450;
   isolation: isolate;
 }
+#startup {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+  padding: 14px;
+  text-align: center;
+  word-break: keep-all;
+  background: radial-gradient(ellipse at 50% 50%, #474283, #211e46 85%);
+}
+#startup img { image-rendering: pixelated; }
+#startup-message { color: #f0eaff; }
 #game { width: auto; height: 100%; touch-action: none; transform-origin: 0 0; }
 #game:focus-visible { outline-offset: -3px; }
 .hud {
@@ -632,6 +646,10 @@ select { cursor: pointer; }
 }
 @media (max-width: 374px) and (orientation: landscape) {
   .brand img { display: none; }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  #startup { gap: 8px; padding: 8px; }
+  #startup img { width: 34px; height: 34px; }
 }
 @media (min-width: 510px) and (max-width: 670px) and (min-height: 316px) and (orientation: landscape) {
   .modes button { width: auto; padding-inline: 12px; }

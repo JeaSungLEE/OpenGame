@@ -1,4 +1,4 @@
-import { ID, validateLevel } from './game/level.js'
+import { validCatalog } from './game/level.js'
 import { HZ, spawn } from './game/physics.js'
 import { showPicker } from './ui/picker.js'
 import { star } from './game/sprites.js'
@@ -307,14 +307,36 @@ function init() {
   fromHash()
 }
 
-try {
-  const response = await fetch('./stages.json', { credentials: 'omit', mode: 'same-origin' })
-  if (!response.ok) throw new Error('Stage catalog unavailable')
-  levels = await response.json()
-  if (!Array.isArray(levels) || !levels.length ||
-      levels.some(({ id, level }) => !ID.test(id) || validateLevel(level))) throw new Error('Invalid catalog')
+async function boot() {
+  const app = $('.app')
+  const message = $('#startup-message')
+  const retry = $('#retry-load')
+  app.setAttribute('aria-busy', 'true')
+  retry.hidden = true
+  message.textContent = t('loading')
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 15000)
+  try {
+    const response = await fetch('./stages.json', {
+      credentials: 'omit', mode: 'same-origin', signal: controller.signal, cache: 'no-cache'
+    })
+    if (!response.ok) throw new Error('Stage catalog unavailable')
+    const data = await response.json()
+    if (!validCatalog(data)) throw new Error('Invalid catalog')
+    levels = data
+  } catch {
+    message.textContent = t('loadError')
+    retry.hidden = false
+    retry.onclick = boot
+    return
+  } finally {
+    clearTimeout(timeout)
+    app.setAttribute('aria-busy', 'false')
+  }
+  $('#startup').hidden = true
+  field.hidden = false
   init()
-} catch (error) {
-  console.error(error)
-  $('#feedback').textContent = t('loadError')
+  for (const id of ['#play-mode', '#build-mode', '#about', '#language']) $(id).disabled = false
 }
+
+await boot()

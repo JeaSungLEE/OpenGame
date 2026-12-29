@@ -15,7 +15,7 @@
 </head>
 <body>
   <div class="world" id="world">
-    <main class="app">
+    <main class="app" aria-busy="true">
       <header class="header">
         <h1>
           <a class="brand" href="./" aria-label="OpenGame">
@@ -24,11 +24,11 @@
           </a>
         </h1>
         <nav class="modes">
-          <button id="play-mode" aria-pressed="true"><span data-icon="play"></span><span data-t="play"></span></button>
-          <button id="build-mode" aria-pressed="false"><span data-icon="build"></span><span data-t="build"></span></button>
+          <button id="play-mode" aria-pressed="true" disabled><span data-icon="play"></span><span data-t="play"></span></button>
+          <button id="build-mode" aria-pressed="false" disabled><span data-icon="build"></span><span data-t="build"></span></button>
         </nav>
         <div class="links">
-          <button id="language" class="quiet"><span data-icon="globe"></span><span id="locale"></span></button>
+          <button id="language" class="quiet" disabled><span data-icon="globe"></span><span id="locale"></span></button>
           <a class="github quiet" target="_blank" rel="noopener noreferrer" href="https://github.com/JeaSungLEE/OpenGame" aria-label="GitHub">
             <span data-icon="branch"></span><span>GitHub</span><span data-icon="link"></span>
           </a>
@@ -36,8 +36,13 @@
       </header>
       <section class="frame" id="frame">
         <div class="viewport" id="viewport">
-          <canvas id="game" width="512" height="256" tabindex="0" aria-describedby="controls">OpenGame</canvas>
-          <div class="hud" id="hud">
+          <div id="startup">
+            <img src="./icon.svg" alt="" width="56" height="56">
+            <span id="startup-message" role="status" data-t="loading">Loading…</span>
+            <button id="retry-load" class="primary" hidden><span data-icon="restart"></span><span data-t="loadAgain"></span></button>
+          </div>
+          <canvas id="game" width="512" height="256" tabindex="0" aria-describedby="controls" hidden>OpenGame</canvas>
+          <div class="hud" id="hud" hidden>
             <div class="scores">
               <div class="score score-stars" id="star-score" role="img">
                 <canvas width="15" height="15" id="star-icon" aria-hidden="true"></canvas>
@@ -55,14 +60,14 @@
           </div>
           <div class="playtest-badge" hidden data-t="testing"></div>
         </div>
-        <div id="touch" class="touch">
+        <div id="touch" class="touch" hidden>
           <div class="directions">
             <button data-input="left" data-icon="walkLeft" data-label="left"></button>
             <button data-input="right" data-icon="walkRight" data-label="right"></button>
           </div>
           <button data-input="jump" class="jump" data-label="jump"><span data-icon="jump"></span><span data-t="jump"></span></button>
         </div>
-        <div class="toolbar" id="toolbar">
+        <div class="toolbar" id="toolbar" hidden>
           <button id="level-select" class="level-select" aria-haspopup="dialog">
             <span data-icon="map"></span>
             <span class="level-number"></span>
@@ -79,7 +84,7 @@
         <div id="editor-tools" hidden></div>
       </section>
       <footer>
-        <button class="quiet" id="about"><span data-icon="heart"></span><span data-t="aboutLink"></span></button>
+        <button class="quiet" id="about" disabled><span data-icon="heart"></span><span data-t="aboutLink"></span></button>
         <a class="quiet" id="ideas" href="https://github.com/JeaSungLEE/OpenGame/issues/new?template=idea.yml" rel="noreferrer noopener" target="_blank"><span data-icon="bulb"></span><span data-t="ideas"></span><span data-icon="link"></span></a>
       </footer>
       <div id="feedback" role="status" aria-live="polite"></div>

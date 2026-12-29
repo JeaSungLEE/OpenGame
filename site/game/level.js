@@ -53,6 +53,18 @@ export function validateLevel(level) {
   return null
 }
 
+export function validCatalog(entries) {
+  if (!Array.isArray(entries) || !entries.length) return false
+  const ids = new Set()
+  for (const entry of entries) {
+    if (!entry || typeof entry.id !== 'string' || !ID.test(entry.id) ||
+        entry.id.length > 48 || ids.has(entry.id) || typeof entry.community !== 'boolean' ||
+        validateLevel(entry.level)) return false
+    ids.add(entry.id)
+  }
+  return true
+}
+
 // Accepted files are intentionally simple JSON, including when made with an AI tool.
 // Reject duplicate keys and escaped spellings so reviewers see exactly what runs.
 export function parseLevel(input) {

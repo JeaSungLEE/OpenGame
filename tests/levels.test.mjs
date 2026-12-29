@@ -1,16 +1,27 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { arrange, catalog } from '../scripts/catalog.mjs'
-import { COLS, ROWS, MAX_BYTES, parseLevel, serializeLevel, validateLevel, putTile, cells, emptyLevel } from '../site/game/level.js'
+import { COLS, ROWS, MAX_BYTES, parseLevel, serializeLevel, validateLevel, validCatalog,
+  putTile, cells, emptyLevel } from '../site/game/level.js'
 
 const model = () => ({ ...emptyLevel(), name: '작은 섬' })
 test('every stage round-trips and has a stable unique id', () => {
   const levels = JSON.parse(catalog())
+  assert.ok(validCatalog(levels))
   assert.equal(levels.filter(stage => !stage.community).length, 12)
   assert.equal(new Set(levels.map(entry => entry.id)).size, levels.length)
   for (const entry of levels) {
     assert.equal(validateLevel(entry.level), null)
     assert.deepEqual(parseLevel(serializeLevel(entry.level)), entry.level)
+  }
+})
+
+test('the browser rejects incomplete or ambiguous catalogs before starting', () => {
+  const entry = { id: 'my-stage', level: model(), community: true }
+  assert.ok(validCatalog([entry]))
+  for (const catalog of [null, {}, [], [null], [entry, entry], [{ ...entry, id: 3 }],
+    [{ ...entry, level: null }], [{ ...entry, id: 'a'.repeat(49) }], [{ ...entry, community: 'true' }]]) {
+    assert.equal(validCatalog(catalog), false)
   }
 })
 
