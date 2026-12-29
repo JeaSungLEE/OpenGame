@@ -12,7 +12,9 @@ Anyone can contribute in any language. You can [suggest a change](https://github
 4. Copy the JSON as a backup, then choose **Submit on GitHub**. This sends the file name and contents to GitHub in the new-file URL. Sign in and fork if prompted. If the file is empty, paste the JSON. If needed, download the file and [upload it to the levels folder](https://github.com/JeaSungLEE/OpenGame/upload/main/levels).
 5. Commit to your fork or a new branch. Open a pull request to `JeaSungLEE/OpenGame` on `main`. Explain the change and sources, including AI assistance. Read the rights and safety declaration, then check the box if true.
 
-A stage needs just one `levels/your-stage.json` file. No index edits are needed. After review and merge, the site rebuilds and your stage appears in the selector. Its direct link ends in `#stage/your-stage`.
+GitHub commits include author details. Check your [commit email settings](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) before publishing. You can use GitHub's private `noreply` address.
+
+A stage needs just one `levels/your-stage.json` file. No index edits are needed. After review and merge, the site rebuilds and your stage appears under **Choose a stage → Community**. Its direct link ends in `#stage/your-stage`. Open it and choose **Copy current link** to share it.
 
 ## Create with AI
 

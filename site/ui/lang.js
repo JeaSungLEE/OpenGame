@@ -17,7 +17,7 @@ const copy = {
   missing: ['이 스테이지를 찾을 수 없어 첫 번째 스테이지를 열었어요.', 'Stage missing. Opened the first stage.'],
   stars: ['모은 별', 'Stars'], time: ['기록', 'Time'], best: ['최고 기록', 'Best time'], falls: ['낙하', 'Falls'],
   clear: ['스테이지 클리어!', 'Stage clear!'], all: ['별을 모두 모았어요!', 'Every star collected!'],
-  next: ['다음 스테이지', 'Next stage'], shareStage: ['스테이지 링크 복사', 'Copy stage link'],
+  next: ['다음 스테이지', 'Next stage'], shareStage: ['현재 지도 링크 복사', 'Copy current link'],
   copied: ['클립보드에 복사했어요', 'Copied to clipboard'],
   copyFailed: ['직접 선택해 복사해 주세요.', 'Select the text to copy it.'],
   objective: ['별을 모으며 토끼를 깃발까지 데려가세요. 별을 놓쳐도 도착하면 성공이에요.', 'Guide the rabbit to the flag. Collect as many stars as you can along the way.'],
@@ -29,7 +29,7 @@ const copy = {
   about: ['OpenGame 이야기', 'About OpenGame'],
   story: ['전 세계 누구나 한 스테이지씩 이어 만드는 게임입니다. 만들기에서 지도를 그리거나 AI에게 줄 설명을 복사해 시작하세요. 새 규칙이나 캐릭터도 GitHub에서 제안할 수 있어요.', 'Anyone can add an island. Draw a stage in Build or copy the instructions for your AI assistant. New mechanics and characters are welcome on GitHub too.'],
   privacy: ['게임 기록과 설정, 편집 중인 지도는 이 브라우저에만 저장됩니다. 게임에 계정이나 추적 도구는 없어요. 호스팅 서비스인 GitHub Pages는 보안을 위해 IP 주소를 기록합니다. GitHub에 제출한 내용은 공개돼요.', 'Progress, preferences and your draft stay in this browser. The game has no accounts or analytics. Our host, GitHub Pages, logs IP addresses for security. Submissions on GitHub are public.'],
-  policy: ['직접 만들고 MIT 라이선스로 공유할 수 있는 작업만 올려주세요. 불법·유해 콘텐츠와 개인정보는 금지합니다. 공개 전 자동 검사와 관리자 검토를 거칩니다.', 'Submit original work you can share under MIT. Illegal content, abuse and private information are prohibited. Checks and maintainer review come before publication.'],
+  policy: ['직접 만들고 MIT 라이선스로 공유할 수 있는 작업만 올려주세요. 불법·유해 콘텐츠와 개인정보는 금지합니다. GitHub에 올린 내용은 공개되며, 게임에 반영하기 전에 자동 검사와 관리자 검토를 거칩니다.', 'Submit original work you can share under MIT. Illegal content, abuse and private information are prohibited. GitHub submissions are public. Checks and maintainer review come before changes go live in the game.'],
   guideline: ['기여 안내', 'Contributing guide'], report: ['보안 및 권리 신고', 'Safety and rights reports'],
   remove: ['이 기기의 기록 지우기', 'Clear local progress'], confirmRemove: ['기록과 임시 지도를 삭제할까요?', 'Clear progress and draft?'],
   removed: ['기록과 임시 지도를 지웠어요.', 'Progress and draft cleared.'],
@@ -62,9 +62,12 @@ const copy = {
   download: ['JSON 내려받기', 'Download JSON'], copy: ['JSON 복사', 'Copy JSON'],
   openGithub: ['GitHub에서 제출하기', 'Submit on GitHub'],
   shareGuide: ['먼저 직접 테스트해 보세요. 아래 버튼은 GitHub의 새 파일 화면을 엽니다. 자동으로 입력되지 않으면 복사한 JSON을 붙여 넣으세요.', 'Playtest first. Open a new file on GitHub using the button below. If the editor is blank, paste the copied JSON.'],
-  shareSteps: ['내 포크에 변경 사항을 커밋하고 Pull Request를 여세요. 권리 확인란을 읽고 체크하면 검사와 리뷰 후 게임에 반영됩니다.', 'Commit to your fork and open a pull request. Read and tick the rights declaration. Accepted stages go live after checks and review.'],
+  shareSteps: ['GitHub에 지도와 커밋 작성자 정보가 공개됩니다. 이메일 설정을 확인하고 포크에 커밋한 뒤 Pull Request를 여세요. 권리 확인란을 읽고 동의하면 체크하세요. 검토와 병합을 거쳐 커뮤니티 탭에 올라갑니다.', 'GitHub makes your stage and commit details public. Check your email settings, commit to your fork and open a pull request. Read the rights declaration and tick it if true. Approved stages appear in Community after merge.'],
   safety: ['불법 콘텐츠, 타인의 저작물, 광고, 링크, 개인정보는 올리지 마세요. AI가 만든 결과도 직접 확인해 주세요.', 'No illegal material, copied work, ads, links or personal information. Review AI output yourself.'],
-  starter: ['기본 스테이지', 'Original stages'], loadMore: ['더 보기', 'Show more'],
+  starter: ['기본', 'Originals'],
+  prevPage: ['이전 페이지', 'Previous page'], nextPage: ['다음 페이지', 'Next page'],
+  invite: ['첫 커뮤니티 스테이지를 만들어 보세요', 'Build the first community stage'],
+  inviteGuide: ['나만의 섬을 그리고 테스트한 뒤 기여하기를 눌러 보세요. GitHub에서 검토와 병합을 거친 지도가 여기에 나타나요.', 'Draw and playtest an island, then choose Contribute. Stages appear here after review and merge on GitHub.'],
   pan: ['지도 좌우로 이동', 'Pan stage']
 }
 

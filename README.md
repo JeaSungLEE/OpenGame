@@ -8,6 +8,10 @@
 
 **전 세계 누구나 함께 만드는 하나의 웹게임입니다.** 토끼와 함께 떠 있는 섬을 건너 별을 모으고 깃발까지 가 보세요. 다음 스테이지를 직접 그려도 좋고, AI와 함께 규칙을 바꾸거나 아이디어 한 줄만 올려도 좋아요. 플레이와 편집에는 로그인이나 설치가 필요 없어요.
 
+Start with [Moonlit Meadow](https://jeasunglee.github.io/OpenGame/#stage/01-moonlit-meadow) or try [Winter Crown](https://jeasunglee.github.io/OpenGame/#stage/winter-crown). The original 12 stages have 79 stars. Select the map name below the game to see your progress and explore **Community**.
+
+달빛 초원부터 겨울 왕관까지 기본 스테이지 12개에 별 79개가 숨어 있어요. 게임 아래 지도 이름을 누르면 내 기록과 **커뮤니티** 탭을 볼 수 있어요.
+
 ## Join in / 참여하기
 
 | I want to… | Start here |
