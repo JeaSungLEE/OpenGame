@@ -1,5 +1,7 @@
-import { readdirSync, mkdirSync, rmSync, copyFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { catalog } from './catalog.mjs'
+import { readRegular } from './read.mjs'
+import { MAX_FILE } from './policy.mjs'
 
 const output = new URL('../dist/', import.meta.url)
 const site = new URL('../site/', import.meta.url)
@@ -12,7 +14,7 @@ function copySite(folder = '') {
       mkdirSync(new URL(path, output))
       copySite(path + '/')
     } else if (file.isFile() && /^(index\.html|style\.css|icon\.svg|main\.js|(game|ui)\/[a-z-]+\.js)$/.test(path)) {
-      copyFileSync(new URL(path, site), new URL(path, output))
+      writeFileSync(new URL(path, output), readRegular(new URL(path, site), MAX_FILE))
     } else {
       throw new Error('Unexpected file type or path in site/')
     }

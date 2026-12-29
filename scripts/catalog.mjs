@@ -1,5 +1,6 @@
-import { readdirSync, readFileSync, lstatSync } from 'node:fs'
+import { readdirSync } from 'node:fs'
 import { parseLevel, ID, MAX_BYTES } from '../site/game/level.js'
+import { readRegular } from './read.mjs'
 
 const root = new URL('../levels/', import.meta.url)
 
@@ -12,9 +13,7 @@ export function catalog() {
       throw new Error('Stage files require a short lower-case, hyphenated .json name')
     }
     const path = new URL(name, root)
-    const info = lstatSync(path)
-    if (!info.isFile() || info.size > MAX_BYTES) throw new Error('Invalid stage file ' + name)
-    const text = new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(path))
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(readRegular(path, MAX_BYTES))
     try {
       return { id, level: parseLevel(text) }
     } catch (e) {
